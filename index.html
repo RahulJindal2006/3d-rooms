@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-room="engineering">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Rahul Jindal's room: two rooms to look around, one for each degree</title>
+    <meta name="description" content="Two rooms to look around, one for computer science and one for business. The desks, shelves and walls open Rahul Jindal's projects, experience, awards and contact details." />
+    <meta name="theme-color" content="#0d0d0c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rahul Jindal's room" />
+    <meta property="og:description" content="Two rooms to look around, one for each degree: projects on the desk, skills on the shelves, experience and awards next door." />
+    <meta property="og:image" content="%SITE%/media/og-image.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/media/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/jost-latin.woff2" crossorigin />
+    <link rel="preload" as="image" href="/posters/engineering.webp" />
+    <script>
+      // the business room is light: where the page opens in it, it is light from its first paint
+      if (/^#(business|experience|awards)$/.test(location.hash) || (/business/.test(location.hostname) && !/^#(engineering|projects|skills)$/.test(location.hash))) document.documentElement.dataset.room = 'business'
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript><p style="padding: 24px">This page draws a room in your browser, so it needs JavaScript. Rahul Jindal's main site is at rahul-jindal.vercel.app.</p></noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

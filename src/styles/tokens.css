@@ -1,0 +1,78 @@
+/* One system, declared once. The page has two looks, one for each room: the engineering room is dark and the
+   business room light, and which one applies is set on <html data-room>. */
+
+@font-face {
+  font-family: 'Jost';
+  src: url('../fonts/jost-latin.woff2') format('woff2');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* space: 4 8 12 16 24 32 48 64 96 128 */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+  --s10: 128px;
+
+  /* corners */
+  --r1: 8px;
+  --r2: 12px;
+  --r3: 20px;
+
+  --font: 'Jost', 'Century Gothic', 'Avenir Next', Avenir, Futura, system-ui, sans-serif;
+  --gutter: 80px;
+  --head: 72px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1); /* under the hand */
+  --settle: cubic-bezier(0.22, 1, 0.36, 1); /* the entrance */
+
+  /* the engineering room: dark */
+  --ground: #0d0d0c;
+  --ground-2: #191918;
+  --stage: #070707;
+  --ink: #f2f1ee;
+  --muted: #a6a5a1;
+  --hair: #2d2d2c;
+  --edge: #767674;
+  --accent: #74d3e0;
+  --fill: #f2f1ee;
+  --fill-near: #d2d1ce;
+  --on-fill: #0d0d0c;
+  color-scheme: dark;
+}
+
+:root[data-room='business'] {
+  /* the business room: light */
+  --ground: #f5f4f1;
+  --ground-2: #e8e6e2;
+  --stage: #cecbc8;
+  --ink: #151617;
+  --muted: #58595a;
+  --hair: #d6d5d2;
+  --edge: #6a6b6b;
+  --accent: #0a5a67;
+  --fill: #0a5a67;
+  --fill-near: #0c5059;
+  --on-fill: #ffffff;
+  color-scheme: light;
+}
+
+@media (max-width: 1099px) {
+  :root {
+    --gutter: 40px;
+  }
+}
+
+@media (max-width: 859px) {
+  :root {
+    --gutter: 24px;
+    --head: 56px;
+  }
+}
